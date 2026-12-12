@@ -29,9 +29,17 @@ ask: "Check my table before training a model."
 ## Limits
 - Heuristic checks on single columns; PASS does not prove there is no leakage.
 - BigQuery mode reads up to 50,000 rows, not a random sample.
-- The BigQuery path and generated SQL have not been run against a real project.
+- The generated training SQL has not been run yet.
 
 ## Second example: food delivery (synthetic data)
     python3 skills/data-readiness-gate/scripts/check.py \
       --csv data/food_orders.csv --target delivered_late
 It blocks `late_coupon_sent`, which is only known after an order is late.
+
+## Tested on BigQuery (Code Vipassana Season 17, Lab 1 data)
+Run on the synthetic AuraRetail view `v_customer_churn_features`, target `churned`:
+5,000 rows checked, verdict REVIEW.
+- `customer_id` looks like an identifier
+- `last_campaign_id` is 43% missing (stored as `NONE`)
+
+Lab: https://github.com/AbiramiSukumaran/project-01-data-science-agent

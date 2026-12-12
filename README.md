@@ -43,3 +43,11 @@ Run on the synthetic AuraRetail view `v_customer_churn_features`, target `churne
 - `last_campaign_id` is 43% missing (stored as `NONE`)
 
 Lab: https://github.com/AbiramiSukumaran/project-01-data-science-agent
+
+## My Lab 1 run
+I ran the official lab notebook end to end ([saved output](lab-notes/lab1_run.ipynb)).
+The data is synthetic, and the notebook code is from the lab, with small setup fixes.
+
+- BigQuery ML boosted tree churn model: ROC AUC 0.88, recall 0.76, precision 0.59
+- Spark segmentation found 4 customer groups, with churn from 2.1% to 55.4%
+- Key columns such as `cust_tier_cd` have no description in the data
